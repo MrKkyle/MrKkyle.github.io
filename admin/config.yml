@@ -1,90 +1,198 @@
 backend:
   name: git-gateway
   branch: main
+  commit_messages:
+    create: "Add {{collection}} “{{slug}}” (via CMS)"
+    update: "Update {{collection}} “{{slug}}” (via CMS)"
+    delete: "Delete {{collection}} “{{slug}}” (via CMS)"
+    uploadMedia: "Upload “{{path}}” (via CMS)"
+    deleteMedia: "Delete “{{path}}” (via CMS)"
 
+# Drafts → Ready → Publish. Remove this line to publish edits immediately.
 publish_mode: editorial_workflow
+
+site_url: https://mpbc.info
+display_url: https://mpbc.info
+logo:
+  src: https://mpbc.info/media/logos/main.jpeg
+  show_in_header: true
+
 media_folder: "media/uploads"
 public_folder: "/media/uploads"
 
 collections:
+  # ───────────────────────────── Sermons ─────────────────────────────
   - name: "sermons"
     label: "Bible Messages"
+    label_singular: "Bible Message"
+    description: >-
+      Add each Sunday's sermon here. Open “Sermons”, click “Add sermon” at the
+      top of the list, fill in the details and click Save. Newest sermons
+      should stay at the top.
+    editor:
+      preview: false
     files:
-      - label: "Sermon Archive"
+      - label: "Sermons — click here to add or edit"
         name: "sermon-archive"
         file: "data/sermons.json"
         format: "json"
         fields:
           - label: "Sermons"
             name: "sermons"
+            label_singular: "sermon"
             widget: "list"
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.date | date('D MMM YYYY')}}  ·  {{fields.title}}  ·  {{fields.preacher}}"
             fields:
-              - label: "Title"
+              - label: "Sermon title"
                 name: "title"
                 widget: "string"
-              - label: "Series"
-                name: "series"
-                widget: "select"
-                options:
-                  - romans
-                  - psalms
-                  - john
-                  - genesis
-                  - standalone
-                  - other
-              - label: "Series label"
-                name: "seriesLabel"
-                widget: "string"
+                hint: "e.g. The Glory of Christ – Part 2"
+              - label: "Date preached"
+                name: "date"
+                widget: "datetime"
+                format: "YYYY-MM-DD"
+                date_format: "D MMMM YYYY"
+                time_format: false
               - label: "Preacher"
                 name: "preacher"
                 widget: "string"
-              - label: "Date"
-                name: "date"
+                hint: "Use the same spelling each time, e.g. Elder Graeme Coetzee"
+              - label: "Series"
+                name: "seriesLabel"
                 widget: "string"
-                hint: "Use YYYY-MM-DD format"
-              - label: "Scripture"
+                default: "Standalone"
+                hint: >-
+                  The book or series name shown on the filter buttons, e.g. Peter,
+                  James, Advent. Use “Standalone” for one-off messages. Keep the
+                  spelling identical for every sermon in the same series.
+              - label: "Scripture passage"
                 name: "scripture"
                 widget: "string"
-              - label: "Description"
+                hint: "e.g. 2 Peter 1:16–21"
+              - label: "Summary"
                 name: "description"
                 widget: "text"
-              - label: "Download URL"
+                hint: "Two or three sentences describing the message."
+              - label: "Recording link"
                 name: "downloadUrl"
                 widget: "string"
                 required: false
+                hint: >-
+                  Paste the Google Drive share link for the audio recording.
+                  Make sure the file is shared as “Anyone with the link”.
 
+  # ───────────────────────────── Updates ─────────────────────────────
   - name: "updates"
     label: "Latest Updates"
+    label_singular: "Update"
+    description: >-
+      Church announcements and news. Open “Announcements”, click “Add update”
+      at the top of the list, fill in the details and click Save.
+    editor:
+      preview: false
     files:
-      - label: "Updates Archive"
+      - label: "Announcements — click here to add or edit"
         name: "updates-archive"
         file: "data/updates.json"
         format: "json"
         fields:
           - label: "Updates"
             name: "updates"
+            label_singular: "update"
             widget: "list"
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.date | date('D MMM YYYY')}}  ·  {{fields.title}}"
             fields:
-              - label: "Title"
+              - label: "Headline"
                 name: "title"
                 widget: "string"
+                hint: "e.g. Sunday Afternoon Church Lunch"
+              - label: "Category"
+                name: "category"
+                widget: "select"
+                default: "announcements"
+                options:
+                  - { label: "Announcements", value: "announcements" }
+                  - { label: "Events", value: "events" }
+                  - { label: "Missions", value: "missions" }
+                  - { label: "Youth", value: "youth" }
+                  - { label: "Other", value: "other" }
+              - label: "Date"
+                name: "date"
+                widget: "datetime"
+                format: "YYYY-MM-DD"
+                date_format: "D MMMM YYYY"
+                time_format: false
+              - label: "Short summary"
+                name: "excerpt"
+                widget: "string"
+                hint: "One line shown in the list before “Read more”."
+              - label: "Full details"
+                name: "content"
+                widget: "text"
+                hint: "Everything people need to know: what, when, where and who to contact."
+
+  # ─────────────────────────── Photo albums ──────────────────────────
+  - name: "photo-albums"
+    label: "Photo Archive"
+    label_singular: "Photo Album"
+    description: >-
+      Links to event photo albums on Google Drive. Open “Albums”, click
+      “Add album” at the top of the list and paste the Drive folder link.
+    editor:
+      preview: false
+    files:
+      - label: "Albums — click here to add or edit"
+        name: "photo-album-archive"
+        file: "data/photo-albums.json"
+        format: "json"
+        fields:
+          - label: "Albums"
+            name: "albums"
+            label_singular: "album"
+            widget: "list"
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.date | date('D MMM YYYY')}}  ·  {{fields.title}}"
+            fields:
+              - label: "Event name"
+                name: "title"
+                widget: "string"
+                hint: "e.g. Mother's Day 2026"
               - label: "Category"
                 name: "category"
                 widget: "select"
                 options:
-                  - announcements
-                  - missions
-                  - youth
-                  - events
-                  - other
-              - label: "Date"
-                name: "date"
+                  - { label: "Celebrations", value: "celebrations" }
+                  - { label: "Camps & Outings", value: "camps" }
+                  - { label: "Youth", value: "youth" }
+                  - { label: "Fellowship", value: "fellowship" }
+                  - { label: "Outreach", value: "outreach" }
+                  - { label: "Other", value: "other" }
+              - label: "Category label"
+                name: "categoryLabel"
                 widget: "string"
-                hint: "Use YYYY-MM-DD format"
-              - label: "Excerpt"
-                name: "excerpt"
+                hint: "Shown on the card and the filter button, e.g. Camps & Outings"
+              - label: "Event date"
+                name: "date"
+                widget: "datetime"
+                format: "YYYY-MM-DD"
+                date_format: "D MMMM YYYY"
+                time_format: false
+                hint: "Albums are listed newest first."
+              - label: "Description"
+                name: "description"
                 widget: "text"
-                hint: "Short preview text shown in the list"
-              - label: "Full Content"
-                name: "content"
-                widget: "text"
+                hint: "End with a note that viewing is open to church members only."
+              - label: "Google Drive album link"
+                name: "albumUrl"
+                widget: "string"
+                required: false
+                hint: >-
+                  Paste the Google Drive folder link for this event, e.g.
+                  https://drive.google.com/drive/folders/1AbC… . Share that folder
+                  with church members only. While the link is blank or still contains
+                  REPLACE-WITH-FOLDER-ID, the card shows “Album link coming soon”.

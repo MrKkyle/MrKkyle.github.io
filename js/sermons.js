@@ -105,16 +105,33 @@ async function getSermons() {
 
     const data = await response.json();
     const sermons = Array.isArray(data) ? data : Array.isArray(data.sermons) ? data.sermons : [];
-    return sermons.map(normalizeSermon);
+    return sermons.map(normalizeSermon).sort(byNewestFirst);
   } catch (error) {
     return DEFAULT_SERMONS.map(normalizeSermon);
   }
 }
 
+function byNewestFirst(a, b) {
+  return (b.date || '').localeCompare(a.date || '');
+}
+
+// The CMS only asks for the series name (seriesLabel). The filter key is
+// derived from it so that "Peter", "peter " and "PETER" all group together.
+function seriesKey(label) {
+  return String(label || '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'standalone';
+}
+
 function normalizeSermon(sermon) {
+  const label = String(sermon.seriesLabel || sermon.series || 'Standalone').trim();
   return {
-    series: sermon.series || 'standalone',
-    seriesLabel: sermon.seriesLabel || sermon.series || 'Standalone',
+    series: seriesKey(label),
+    seriesLabel: label,
     title: sermon.title || '',
     preacher: sermon.preacher || '',
     date: sermon.date || '',

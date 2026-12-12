@@ -3,22 +3,196 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>try{var t=localStorage.getItem('mpbc-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){}</script>
-    <title>Admin | Montrose Park Bible Church</title>
-    <link rel="shortcut icon" href="/favicon.ico">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
-    <script>
-      // Generate a circular favicon (clips white background)
-      (function(){var img=new Image();img.crossOrigin='anonymous';img.onload=function(){var s=64,c=document.createElement('canvas');c.width=c.height=s;var ctx=c.getContext('2d');ctx.beginPath();ctx.arc(s/2,s/2,s/2,0,Math.PI*2);ctx.closePath();ctx.clip();ctx.drawImage(img,0,0,s,s);var dataUrl=c.toDataURL('image/png');document.querySelectorAll('link[rel*="icon"]').forEach(function(el){el.parentNode.removeChild(el);});var link=document.createElement('link');link.rel='icon';link.type='image/png';link.href=dataUrl;document.head.appendChild(link);};img.src='media/logos/main.jpeg';})();
-    </script>
-    <link rel="stylesheet" href="styles/main.css" />
-    <link rel="stylesheet" href="styles/slideshow.css" />
+    <meta name="robots" content="noindex" />
+    <title>Church Admin | Montrose Park Bible Church</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /*
+       * Montrose Park Bible Church theme for Decap CMS.
+       * Decap names its styled components (e.g. "css-1a2b3c-CollectionTopHeading"),
+       * so we target those names. Decap is pinned below so these stay valid;
+       * re-check the admin after changing the Decap version.
+       */
+      :root {
+        --mp-bg: #f4f1e4;
+        --mp-surface: #ffffff;
+        --mp-text: #1c1e26;
+        --mp-muted: #5c6372;
+        --mp-gold: #9a7520;
+        --mp-gold-dark: #6e5212;
+        --mp-gold-tint: rgba(154, 117, 32, 0.1);
+        --mp-line: rgba(0, 0, 0, 0.1);
+        --mp-font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --mp-heading: Lora, Georgia, "Times New Roman", serif;
+      }
+
+      body {
+        background: var(--mp-bg) !important;
+        color: var(--mp-text);
+        font-family: var(--mp-font) !important;
+      }
+      button, input, textarea, select { font-family: var(--mp-font) !important; }
+
+      /* ── Login screen ── */
+      section[class*="AuthenticationPage"] { background: var(--mp-bg); }
+      [class*="CustomIconWrapper"] img {
+        width: 132px;
+        height: 132px;
+        object-fit: cover;
+        border-radius: 50%;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+      section[class*="AuthenticationPage"]::after {
+        content: "Montrose Park Bible Church · Website Admin";
+        display: block;
+        margin-top: 8px;
+        font-family: var(--mp-heading);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--mp-text);
+        order: 1;
+      }
+      button[class*="LoginButton"] {
+        background: var(--mp-gold) !important;
+        color: #fff !important;
+        order: 2;
+        margin-top: 24px;
+        padding: 0 28px !important;
+        border-radius: 999px !important;
+      }
+      button[class*="LoginButton"]:hover { background: var(--mp-gold-dark) !important; }
+      [class*="NetlifyCreditIcon"], [class*="DecapLogoIcon"] { display: none !important; }
+
+      /* ── Top bar ── */
+      header[class*="AppHeader"] {
+        border-bottom: 3px solid var(--mp-gold);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      }
+      [class*="AppHeaderNavLink"] { font-weight: 600; }
+      [class*="AppHeaderNavLink"]:hover,
+      [class*="AppHeaderNavLink"].header-link-active,
+      [class*="AppHeaderNavLink"].header-link-active:hover { color: var(--mp-gold-dark) !important; }
+      [class*="AppHeaderQuickNewButton"] {
+        background: var(--mp-gold) !important;
+        color: #fff !important;
+        border-radius: 999px !important;
+      }
+
+      /* ── Sidebar ── */
+      [class*="SidebarContainer"] { border-radius: 14px !important; }
+      [class*="SidebarContainer"] h2 { font-family: var(--mp-heading); }
+      .sidebar-active,
+      [class*="SidebarNavLink"]:hover {
+        color: var(--mp-gold-dark) !important;
+        background: var(--mp-gold-tint) !important;
+        border-left-color: var(--mp-gold) !important;
+      }
+
+      /* ── Collection page ── */
+      [class*="CollectionTopContainer"] {
+        border-radius: 14px !important;
+        border-top: 4px solid var(--mp-gold);
+      }
+      [class*="CollectionTopHeading"], [class*="LibraryTitle"] {
+        font-family: var(--mp-heading) !important;
+        color: var(--mp-text) !important;
+      }
+      [class*="CollectionTopDescription"] {
+        color: var(--mp-muted) !important;
+        font-size: 16px !important;
+        line-height: 1.55 !important;
+        max-width: 70ch;
+      }
+      [class*="CollectionTopNewButton"] {
+        background: var(--mp-gold) !important;
+        color: #fff !important;
+      }
+      li[class*="ListCard"] {
+        border-radius: 12px !important;
+        box-shadow: inset 4px 0 0 var(--mp-gold);
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+      }
+      li[class*="ListCard"]:hover {
+        transform: translateY(-1px);
+        box-shadow: inset 4px 0 0 var(--mp-gold), 0 8px 22px rgba(0, 0, 0, 0.08);
+      }
+      [class*="ListCardTitle"] {
+        font-family: var(--mp-heading) !important;
+        font-size: 19px !important;
+        color: var(--mp-gold-dark) !important;
+      }
+
+      /* ── Editor ── */
+      [class*="ControlPaneContainer"] {
+        max-width: 860px !important;
+        margin: 0 auto !important;
+      }
+      [class*="ToolbarContainer"] { border-bottom: 3px solid var(--mp-gold); }
+      [class*="ControlHint"] { color: var(--mp-muted) !important; font-size: 13px !important; }
+
+      /* Collapsed list rows (one sermon / update per row) */
+      [class*="TopBar"] {
+        background: #faf8ef !important;
+        border-radius: 8px 8px 0 0;
+      }
+      [class*="NestedObjectLabel"] {
+        background: #fff !important;
+        border: 1px solid var(--mp-line);
+        border-top: 0;
+        font-weight: 600 !important;
+        color: var(--mp-text) !important;
+        font-size: 15px !important;
+      }
+
+      /* "Add sermon" / "Add update" button */
+      [class*="AddButton"] {
+        background: var(--mp-gold) !important;
+        color: #fff !important;
+        border-radius: 999px !important;
+        padding: 4px 16px !important;
+      }
+      [class*="AddButton"] svg path { fill: #fff !important; }
+
+      /* Field focus: gold instead of blue */
+      [class*="ControlContainer"]:has(> input:focus) > [class*="ControlTopbar"] label,
+      [class*="ControlContainer"]:has(> textarea:focus) > [class*="ControlTopbar"] label {
+        background: var(--mp-gold) !important;
+        color: #fff !important;
+      }
+      [class*="ControlContainer"] input:focus,
+      [class*="ControlContainer"] textarea:focus {
+        border-color: var(--mp-gold) !important;
+        outline: none;
+      }
+
+      /* Save / Publish */
+      [class*="PublishButton"], [class*="PublishedToolbarButton"] {
+        background: var(--mp-gold) !important;
+        color: #fff !important;
+      }
+
+      /* ── Workflow board ── */
+      [class*="WorkflowCard"] { box-shadow: inset 4px 0 0 var(--mp-gold); border-radius: 10px !important; }
+
+      /* Church logo in the top bar */
+      header[class*="AppHeader"] nav img[alt="Logo"] {
+        height: 40px;
+        width: 40px;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+    </style>
   </head>
   <body>
     <noscript>This admin area requires JavaScript.</noscript>
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-    <script src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js" defer></script>
+    <script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"></script>
   </body>
 </html>
