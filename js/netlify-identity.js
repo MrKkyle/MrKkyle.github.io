@@ -3,34 +3,10 @@
     return;
   }
 
-  function getTokenState() {
-    const hash = window.location.hash || "";
-    const hasRecoveryToken = hash.includes("recovery_token=");
-    const hasInviteToken = hash.includes("invite_token=");
-    const hasConfirmationToken = hash.includes("confirmation_token=");
-
-    return {
-      hasRecoveryToken,
-      hasInviteToken,
-      hasConfirmationToken,
-      hasIdentityToken: hasRecoveryToken || hasInviteToken || hasConfirmationToken,
-    };
-  }
-
-  function openModalFromHash() {
-    const tokenState = getTokenState();
-
-    if (!tokenState.hasIdentityToken) {
-      return;
-    }
-
-    if (tokenState.hasConfirmationToken || tokenState.hasInviteToken) {
-      window.netlifyIdentity.open("signup");
-      return;
-    }
-
-    window.netlifyIdentity.open("login");
-  }
+  // The Netlify Identity widget initialises itself on page load and handles
+  // #invite_token, #recovery_token and #confirmation_token links on its own.
+  // Do NOT call netlifyIdentity.init() or open() here for those tokens —
+  // doing so creates a second widget instance and the invite form never shows.
 
   function redirectToAdmin() {
     if (window.location.pathname !== "/admin/") {
@@ -38,28 +14,10 @@
     }
   }
 
+  // After a user accepts an invite, resets a password or logs in, send them
+  // to the CMS.
   window.netlifyIdentity.on("login", function onLogin() {
+    window.netlifyIdentity.close();
     redirectToAdmin();
   });
-
-  window.netlifyIdentity.on("init", function onInit(user) {
-    const tokenState = getTokenState();
-
-    if (user && tokenState.hasIdentityToken) {
-      redirectToAdmin();
-      return;
-    }
-
-    if (!user && tokenState.hasIdentityToken) {
-      openModalFromHash();
-    }
-  });
-
-  window.addEventListener("hashchange", function onHashChange() {
-    openModalFromHash();
-  });
-
-  window.netlifyIdentity.init();
-
-  openModalFromHash();
 })();
