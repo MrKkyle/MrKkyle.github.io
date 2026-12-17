@@ -188,10 +188,33 @@
         object-fit: cover;
         border-radius: 50%;
       }
+
+      /* ── Return to website / log off ── */
+      .mp-exit {
+        position: fixed;
+        left: 20px;
+        bottom: 20px;
+        z-index: 1000;
+        padding: 12px 20px;
+        border-radius: 999px;
+        background: var(--mp-gold-dark);
+        color: #fff;
+        font: 600 14px/1.2 var(--mp-font);
+        text-decoration: none;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      }
+      .mp-exit:hover { background: var(--mp-text); color: #fff; }
+      .mp-exit:focus-visible { outline: 3px solid var(--mp-gold); outline-offset: 3px; }
+      /* The login screen already has its own "Go back to site" link */
+      body:has(section[class*="AuthenticationPage"]) .mp-exit { display: none; }
+      /* Room to scroll the last row clear of the button */
+      [class*="ControlPaneContainer"] { padding-bottom: 96px !important; }
     </style>
   </head>
   <body>
     <noscript>This admin area requires JavaScript.</noscript>
+    <!-- A plain link, so the CMS can warn about unsaved changes before logging off -->
+    <a class="mp-exit" href="/admin/logout.html">← Return to website &amp; log off</a>
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     <script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"></script>
   </body>
