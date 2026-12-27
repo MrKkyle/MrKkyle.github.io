@@ -1,60 +1,67 @@
 {
-    "updates": [
-        {
-            "title": "Christmas Advent: New Sunday Sermon Series",
-            "category": "announcements",
-            "date": "2026-11-29",
-            "excerpt": "Christmas Advent: New Sunday Sermon Series",
-            "content": "Join us for our morning services throughout December as our guest preacher, Christo April, leads us through a special Christmas Advent series. We look forward to reflecting on the hope, joy, and promise of Christ’s coming together as we prepare to celebrate Christmas."
-        },
-        {
-            "title": "Sunday Afternoon Church Lunch",
-            "category": "announcements",
-            "date": "2026-11-15",
-            "excerpt": "Sunday Afternoon Church Lunch",
-            "content": "Join us after the morning service for a special Sunday lunch as we come together to celebrate, enjoy fellowship, and give thanks for the year gone by. It will be a wonderful opportunity to share a meal, connect with one another, and close off the year together as a church family. Everyone is welcome!"
-        },
-        {
-            "title": "Stewardship: A New Sunday Evening Seies",
-            "category": "announcements",
-            "date": "2026-08-01",
-            "excerpt": "Stewardship: A New Sunday Evening Seies",
-            "content": "We are excited to announce that our Sunday Evening Bible Study will focus on the theme of Stewardship for the remainder of the year. We invite you to join us as we explore God’s Word, grow in our understanding, and encourage one another in our faith."
-        },
-        {
-            "title": "Sunday Evening Bible Study Closed for National Women's Day Holiday",
-            "category": "announcements",
-            "date": "2026-06-21",
-            "excerpt": "Sunday evening Bible study will not commence on National Women's Day.",
-            "content": "Sunday evening Bible study will not commence on National Women's Day. We encourage everyone to spend this special day with their families and loved ones."
-        },
-        {
-            "title": "Sunday Evening Bible Study Closed for Fathers's Day",
-            "category": "announcements",
-            "date": "2026-06-21",
-            "excerpt": "Sunday evening Bible study will not commence on Father's Day.",
-            "content": "Sunday evening Bible study will not commence on Father's Day. We encourage everyone to spend this special day with their families and loved ones."
-        },
-        {
-            "title": "Mukanyo Bible Study Resumes",
-            "category": "announcements",
-            "date": "2026-05-24",
-            "excerpt": "Our Mukanyo Bible study programme will resume Sunday evenings starting May 24th.",
-            "content": "Our Mukanyo Bible study program resumes Sunday evening, May 24th. We invite everyone to join us as we discuss our next topic: Teenagers and Children. This is a great opportunity for parents and youth to grow together in faith. We look forward to seeing you there!"
-        },
-        {
-            "title": "Sunday Evening Bible Study Closed for Mother's Day",
-            "category": "announcements",
-            "date": "2026-05-10",
-            "excerpt": "Sunday evening Bible study will not commence on Mother's Day.",
-            "content": "Sunday evening Bible study will not commence on Mother's Day. We encourage everyone to spend this special day with their families and loved ones."
-        },
-        {
-            "title": "New Baptism Candidates",
-            "category": "announcements",
-            "date": "2026-03-15",
-            "excerpt": "We are excited to announce our upcoming baptism service and the candidates who will be baptized.",
-            "content": "We are excited to announce our upcoming baptism service and the candidates who will be baptized. Please join us in celebrating this important step in their faith journey."
-        }
-    ]
+  "updates": [
+    {
+      "category": "announcements",
+      "title": "Thanksgiving Service: The Last Sunday of 2026",
+      "date": "2026-12-16",
+      "excerpt": "Thanksgiving Service: The Last Sunday of 2026",
+      "content": "Join us for our thanksgiving morning service that will be taking place on the last Sunday of the year, the 27th of December where we will be looking back on this year and God's faithfulness"
+    },
+    {
+      "title": "Christmas Advent: New Sunday Sermon Series",
+      "category": "announcements",
+      "date": "2026-11-29",
+      "excerpt": "Christmas Advent: New Sunday Sermon Series",
+      "content": "Join us for our morning services throughout December as our guest preacher, Christo April, leads us through a special Christmas Advent series. We look forward to reflecting on the hope, joy, and promise of Christ’s coming together as we prepare to celebrate Christmas."
+    },
+    {
+      "title": "Sunday Afternoon Church Lunch",
+      "category": "announcements",
+      "date": "2026-11-15",
+      "excerpt": "Sunday Afternoon Church Lunch",
+      "content": "Join us after the morning service for a special Sunday lunch as we come together to celebrate, enjoy fellowship, and give thanks for the year gone by. It will be a wonderful opportunity to share a meal, connect with one another, and close off the year together as a church family. Everyone is welcome!"
+    },
+    {
+      "title": "Stewardship: A New Sunday Evening Seies",
+      "category": "announcements",
+      "date": "2026-08-01",
+      "excerpt": "Stewardship: A New Sunday Evening Seies",
+      "content": "We are excited to announce that our Sunday Evening Bible Study will focus on the theme of Stewardship for the remainder of the year. We invite you to join us as we explore God’s Word, grow in our understanding, and encourage one another in our faith."
+    },
+    {
+      "title": "Sunday Evening Bible Study Closed for National Women's Day Holiday",
+      "category": "announcements",
+      "date": "2026-06-21",
+      "excerpt": "Sunday evening Bible study will not commence on National Women's Day.",
+      "content": "Sunday evening Bible study will not commence on National Women's Day. We encourage everyone to spend this special day with their families and loved ones."
+    },
+    {
+      "title": "Sunday Evening Bible Study Closed for Fathers's Day",
+      "category": "announcements",
+      "date": "2026-06-21",
+      "excerpt": "Sunday evening Bible study will not commence on Father's Day.",
+      "content": "Sunday evening Bible study will not commence on Father's Day. We encourage everyone to spend this special day with their families and loved ones."
+    },
+    {
+      "title": "Mukanyo Bible Study Resumes",
+      "category": "announcements",
+      "date": "2026-05-24",
+      "excerpt": "Our Mukanyo Bible study programme will resume Sunday evenings starting May 24th.",
+      "content": "Our Mukanyo Bible study program resumes Sunday evening, May 24th. We invite everyone to join us as we discuss our next topic: Teenagers and Children. This is a great opportunity for parents and youth to grow together in faith. We look forward to seeing you there!"
+    },
+    {
+      "title": "Sunday Evening Bible Study Closed for Mother's Day",
+      "category": "announcements",
+      "date": "2026-05-10",
+      "excerpt": "Sunday evening Bible study will not commence on Mother's Day.",
+      "content": "Sunday evening Bible study will not commence on Mother's Day. We encourage everyone to spend this special day with their families and loved ones."
+    },
+    {
+      "title": "New Baptism Candidates",
+      "category": "announcements",
+      "date": "2026-03-15",
+      "excerpt": "We are excited to announce our upcoming baptism service and the candidates who will be baptized.",
+      "content": "We are excited to announce our upcoming baptism service and the candidates who will be baptized. Please join us in celebrating this important step in their faith journey."
+    }
+  ]
 }
