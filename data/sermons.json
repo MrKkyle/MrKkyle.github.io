@@ -1,6 +1,15 @@
 {
   "sermons": [
     {
+      "seriesLabel": "Standalone",
+      "title": "The Greatest Gift of All",
+      "date": "2026-12-25",
+      "preacher": "Elder Mornè Mitchell",
+      "scripture": "John 3:16-21",
+      "description": "A Christmas-centred message by Elder Mornè exploring one of the central themes of Advent: Love. The sermon reflects on how Jesus Christ, the Son of God, is the greatest expression of the Father's love and the ultimate gift given to mankind. It also considers how we should respond to this incredible gift of God's love.",
+      "downloadUrl": "https://drive.google.com/file/d/1TIVdAXj0jqu90TXF6uOsz2ER4MX2UfZi/view?usp=drive_link"
+    },
+    {
       "series": "peter",
       "seriesLabel": "Peter",
       "title": "The glory of Christ - Part 2",
